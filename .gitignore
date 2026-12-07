@@ -1,0 +1,14 @@
+# data (never upload)
+olist-ecommerce-raw-data/
+data/
+*.csv
+*.duckdb
+
+# python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# generated reports
+olist_profile_report.md
+profile_report.md
