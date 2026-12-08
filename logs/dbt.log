@@ -1,0 +1,78 @@
+[0m00:20:45.029049 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AA825339B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AAFFF25BE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AA81D2C140>]}
+
+
+============================== 00:20:45.037765 | 42085203-c71b-4213-a293-2d711ff77c2a ==============================
+[0m00:20:45.037765 [info ] [MainThread]: Running with dbt=1.12.7
+[0m00:20:45.037765 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'version_check': 'True', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'C:\\Users\\emili\\.dbt', 'use_colors': 'True', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'invocation_command': 'dbt init olist_dbt', 'log_path': 'logs'}
+[0m00:20:45.080612 [info ] [MainThread]: Creating dbt configuration folder at C:\Users\emili\.dbt
+[0m00:20:45.084882 [debug] [MainThread]: Starter project path: C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\include\starter_project
+[0m00:20:45.113031 [info ] [MainThread]: Setting up your profile.
+[0m00:23:32.953022 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m00:23:32.953022 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m00:23:32.953022 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m00:23:34.541148 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+DLL load failed while importing tzconversion: An Application Control policy has blocked this file.
+[0m00:23:34.574402 [error] [MainThread]: Traceback (most recent call last):
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\cli\requires.py", line 198, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\cli\requires.py", line 144, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\cli\main.py", line 504, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\task\init.py", line 363, in run
+    self.setup_profile(profile_name)
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\task\init.py", line 265, in setup_profile
+    self.create_profile_from_target(adapter, profile_name=profile_name)
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\task\init.py", line 175, in create_profile_from_target
+    load_plugin(adapter)
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\adapters\factory.py", line 239, in load_plugin
+    return FACTORY.load_plugin(name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\adapters\factory.py", line 68, in load_plugin
+    mod: Any = import_module("." + name, "dbt.adapters")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emili\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\adapters\databricks\__init__.py", line 4, in <module>
+    from dbt.adapters.databricks.impl import DatabricksAdapter
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\adapters\databricks\impl.py", line 51, in <module>
+    from dbt.adapters.databricks.connections import (
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\adapters\databricks\connections.py", line 44, in <module>
+    from dbt.adapters.databricks.events.connection_events import (
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\dbt\adapters\databricks\events\connection_events.py", line 4, in <module>
+    from databricks.sql.client import Connection
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\databricks\sql\client.py", line 15, in <module>
+    import pandas
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\pandas\__init__.py", line 56, in <module>
+    import pandas.core.config_init  # pyright: ignore[reportUnusedImport] # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\pandas\core\config_init.py", line 31, in <module>
+    from pandas.errors import Pandas4Warning
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\pandas\errors\__init__.py", line 12, in <module>
+    from pandas._libs.tslibs import (
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\pandas\_libs\__init__.py", line 18, in <module>
+    from pandas._libs.interval import Interval
+  File "pandas/_libs/interval.pyx", line 1, in init pandas._libs.interval
+  File "pandas/_libs/hashtable.pyx", line 1, in init pandas._libs.hashtable
+  File "pandas/_libs/missing.pyx", line 1, in init pandas._libs.missing
+  File "C:\Users\emili\Desktop\Data Engineering\olist-lakehouse\.venv\Lib\site-packages\pandas\_libs\tslibs\__init__.py", line 42, in <module>
+    from pandas._libs.tslibs.conversion import localize_pydatetime
+  File "pandas/_libs/tslibs/conversion.pyx", line 1, in init pandas._libs.tslibs.conversion
+  File "pandas/_libs/tslibs/offsets.pyx", line 1, in init pandas._libs.tslibs.offsets
+  File "pandas/_libs/tslibs/timestamps.pyx", line 1, in init pandas._libs.tslibs.timestamps
+ImportError: DLL load failed while importing tzconversion: An Application Control policy has blocked this file.
+
+[0m00:23:34.577486 [debug] [MainThread]: Command `cli init` failed at 00:23:34.577486 after 169.80 seconds
+[0m00:23:34.578352 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AAFF059B50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AA872ED1C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002AA95F5C3E0>]}
+[0m00:23:34.585340 [debug] [MainThread]: Flushing usage events
+[0m00:23:36.360795 [debug] [MainThread]: An error was encountered while trying to flush usage events
