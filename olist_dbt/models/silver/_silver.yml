@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: One row per order, typed, with delivery flags.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              values: ['delivered', 'shipped', 'canceled', 'unavailable',
+                       'invoiced', 'processing', 'created', 'approved']
+      - name: purchased_at
+        data_tests: [not_null]
+
+  - name: stg_order_items
+    description: One row per item within an order.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: product_id
+        data_tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: seller_id
+        data_tests:
+          - relationships:
+              to: ref('stg_sellers')
+              field: seller_id
+      - name: price
+        data_tests: [not_null]
+
+  - name: stg_order_payments
+    description: One row per payment of an order.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              values: ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']
+
+  - name: stg_order_reviews
+    description: One row per (review_id, order_id), duplicates removed.
+    columns:
+      - name: review_id
+        data_tests: [not_null]
+      - name: order_id
+        data_tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+
+  - name: stg_customers
+    description: One row per customer_id; customer_unique_id identifies the real person.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: zip_prefix
+        data_tests: [not_null]
+
+  - name: stg_products
+    description: One row per product with English category names.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: category_name
+        data_tests: [not_null]
+
+  - name: stg_sellers
+    description: One row per seller.
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+
+  - name: stg_geolocation
+    description: One row per zip code prefix with average coordinates.
+    columns:
+      - name: zip_prefix
+        data_tests: [unique, not_null]
